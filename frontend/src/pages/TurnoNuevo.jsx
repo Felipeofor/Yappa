@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { turnosApi, pacientesApi, medicosApi } from '../services/api'
+import { getErrorMessage, turnosApi, pacientesApi, medicosApi } from '../services/api'
 
 export default function TurnoNuevo() {
   const [form, setForm] = useState({ pacienteId: '', medicoId: '', fechaHora: '', motivo: '' })
@@ -14,7 +14,7 @@ export default function TurnoNuevo() {
         setPacientes(pRes.data)
         setMedicos(mRes.data)
       })
-      .catch(() => alert('Error al procesar la solicitud'))
+      .catch(error => alert(getErrorMessage(error)))
   }, [])
 
   const guardar = async () => {
@@ -26,8 +26,8 @@ export default function TurnoNuevo() {
         motivo: form.motivo
       })
       navigate('/turnos')
-    } catch {
-      alert('Error al procesar la solicitud')
+    } catch (error) {
+      alert(getErrorMessage(error))
     }
   }
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { pacientesApi } from '../services/api'
+import { getErrorMessage, pacientesApi } from '../services/api'
 
 export default function PacientesList() {
   const [pacientes, setPacientes] = useState([])
@@ -7,15 +7,15 @@ export default function PacientesList() {
   useEffect(() => {
     pacientesApi.getAll()
       .then(res => setPacientes(res.data))
-      .catch(() => alert('Error al procesar la solicitud'))
+      .catch(error => alert(getErrorMessage(error)))
   }, [])
 
   const eliminar = async (id) => {
     try {
       await pacientesApi.delete(id)
       setPacientes(prev => prev.filter(p => p.id !== id))
-    } catch {
-      alert('Error al procesar la solicitud')
+    } catch (error) {
+      alert(getErrorMessage(error))
     }
   }
 

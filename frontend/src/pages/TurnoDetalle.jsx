@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { turnosApi } from '../services/api'
+import { getErrorMessage, turnosApi } from '../services/api'
 
 const ESTADOS = ['Pendiente', 'Confirmado', 'Cancelado', 'Atendido', 'NoShow']
 
@@ -16,20 +16,24 @@ export default function TurnoDetalle() {
         setTurno(res.data)
         setEstadoSeleccionado(res.data.estado)
       })
-      .catch(() => alert('Error al procesar la solicitud'))
+      .catch(error => alert(getErrorMessage(error)))
   }, [id])
 
   const actualizarEstado = async () => {
-    await turnosApi.actualizarEstado(id, { estado: estadoSeleccionado })
-    setTurno(prev => ({ ...prev, estado: estadoSeleccionado }))
+    try {
+      await turnosApi.actualizarEstado(id, { estado: estadoSeleccionado })
+      setTurno(prev => ({ ...prev, estado: estadoSeleccionado }))
+    } catch (error) {
+      alert(getErrorMessage(error))
+    }
   }
 
   const cancelarTurno = async () => {
     try {
       await turnosApi.cancelar(id)
       setTurno(prev => ({ ...prev, estado: 'Cancelado' }))
-    } catch {
-      alert('Error al procesar la solicitud')
+    } catch (error) {
+      alert(getErrorMessage(error))
     }
   }
 
@@ -37,8 +41,8 @@ export default function TurnoDetalle() {
     try {
       await turnosApi.marcarAusencia(id)
       setTurno(prev => ({ ...prev, estado: 'NoShow' }))
-    } catch {
-      alert('Error al procesar la solicitud')
+    } catch (error) {
+      alert(getErrorMessage(error))
     }
   }
 

@@ -21,7 +21,11 @@ public class Paciente {
     private LocalDateTime createdAt;
     private Boolean isActive;
 
-    public Paciente() {}
+    public Paciente() {
+        this.noShowCount = 0;
+        this.bloqueado = false;
+        this.isActive = true;
+    }
 
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }

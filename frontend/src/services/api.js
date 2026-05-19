@@ -1,12 +1,15 @@
 import axios from 'axios'
 
-const BASE_URL = 'http://localhost:8080'
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
+
+export const getErrorMessage = (error) =>
+  error?.response?.data?.mensaje || 'Error al procesar la solicitud'
 
 export const turnosApi = {
   getAll:           ()          => axios.get(`${BASE_URL}/turnos`),
   getById:          (id)        => axios.get(`${BASE_URL}/turnos/${id}`),
   create:           (data)      => axios.post(`${BASE_URL}/turnos`, data),
-  cancelar:         (id)        => axios.get(`${BASE_URL}/turnos/cancelar/${id}`),
+  cancelar:         (id)        => axios.post(`${BASE_URL}/turnos/${id}/cancelar`),
   marcarAusencia:   (id)        => axios.post(`${BASE_URL}/turnos/${id}/ausencia`),
   actualizarEstado: (id, data)  => axios.put(`${BASE_URL}/turnos/${id}/estado`, data)
 }

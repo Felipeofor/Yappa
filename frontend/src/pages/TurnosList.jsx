@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { turnosApi } from '../services/api'
+import { getErrorMessage, turnosApi } from '../services/api'
 
 export default function TurnosList() {
   const [turnos, setTurnos] = useState([])
@@ -9,11 +9,18 @@ export default function TurnosList() {
   useEffect(() => {
     turnosApi.getAll()
       .then(res => setTurnos(res.data))
-      .catch(() => alert('Error al procesar la solicitud'))
+      .catch(error => alert(getErrorMessage(error)))
   }, [])
 
   const cancelar = async (id) => {
-    await turnosApi.cancelar(id)
+    try {
+      await turnosApi.cancelar(id)
+      setTurnos(prev => prev.map(turno =>
+        turno.id === id ? { ...turno, estado: 'Cancelado' } : turno
+      ))
+    } catch (error) {
+      alert(getErrorMessage(error))
+    }
   }
 
   const formatFecha = (fecha) => new Date(fecha).toLocaleString('es-AR')
